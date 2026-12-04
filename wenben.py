@@ -9,6 +9,6 @@ with open("sample.txt","r",encoding="utf-8") as f:
 单词数 = len(内容.split())
 #把三个数写进 统计结果.txt
 with open("最终结果.txt","w",encoding="utf-8") as f:
-    f.write(f"行数：{行数}\n")
+    f.write(f"总行数：{行数}\n")
     f.write(f"字符数：{字符数}\n")     
     f.write(f"单词数：{单词数}\n")
