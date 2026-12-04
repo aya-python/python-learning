@@ -1,0 +1,4 @@
+Python is a popular programming language. Python is easy to learn.
+Many people use Python for data analysis, web development, and automation.
+Learning Python every day is the best way to improve.
+Practice makes perfect, so keep writing Python code.
