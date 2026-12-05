@@ -2,8 +2,8 @@
 字符数：248
 单词数：40
 最常见的 5 个词：
-python:5
-is:3
-to:2
-a:1
-popular:1
+  python: 5
+  is: 3
+  to: 2
+  a: 1
+  popular: 1
