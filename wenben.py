@@ -1,3 +1,4 @@
+# 文本统计工具 v1.1
 #打开sample.txt，把内容读出来
 with open("sample.txt","r",encoding="utf-8") as f:
     内容 = f.read()
