@@ -17,7 +17,10 @@ with open(文件名, "r", encoding="utf-8") as f:
 行数 = len(内容.split("\n"))
 字符数 = len(内容)
 单词数 = len(内容.split())
-词频 = Counter(内容.lower().split())
+新盒子 = []
+for x in 内容.lower().split():
+    新盒子.append(x.strip(",.?!:;"))
+词频 = Counter(新盒子)
 前五 = 词频.most_common(5)
 
 # 4. 写结果
