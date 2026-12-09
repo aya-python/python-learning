@@ -5,14 +5,17 @@ from collections import Counter
 # 1. 拿文件名（没传就用 sample.txt）
 try:
     文件名 = sys.argv[1]
-except:
+except IndexError:
     print("没给文件名，默认用 sample.txt")
     文件名 = "sample.txt"
 
 # 2. 读文件
-with open(文件名, "r", encoding="utf-8") as f:
-    内容 = f.read()
-
+try:
+    with open(文件名, "r", encoding="utf-8") as f:
+        内容 = f.read()
+except FileNotFoundError:
+    print(f"找不到文件:{文件名}")
+    sys.exit()
 # 3. 统计
 行数 = len(内容.split("\n"))
 字符数 = len(内容)
