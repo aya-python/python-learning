@@ -16,6 +16,7 @@ try:
 except FileNotFoundError:
     print(f"找不到文件:{文件名}")
     sys.exit()
+
 # 3. 统计
 行数 = len(内容.split("\n"))
 字符数 = len(内容)
@@ -25,7 +26,9 @@ for x in 内容.lower().split():
     新盒子.append(x.strip(",.!?:"))
 词频 = Counter(新盒子)
 前五 = 词频.most_common(5)
-
+if len(sys.argv) > 2:
+    目标 = sys.argv[2].lower()
+    print(f"{目标}出现了{词频.get(目标, 0)}次")
 # 4. 写结果
 with open("最终结果.txt", "w", encoding="utf-8") as f:
     f.write(f"总行数：{行数}\n")
