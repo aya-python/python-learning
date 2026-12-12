@@ -4,15 +4,17 @@ try:
     文件名 = sys.argv[1]               #拿命令行的第二个词当文件名
 except IndexError:
     文件名 = "sample.txt"               # 如果没有第二个 就使用smaple这个文本
-with open(文件名 , "r" ,encoding="utf-8") as f:        
-    内容 = f.read()                     #打开文本用读的方式读一下 并将文本里面的内容命名它为内容
-print(len(内容))
+try:
+    with open(文件名, "r", encoding="utf-8") as f:
+        内容 = f.read()
+except FileNotFoundError:
+    print(f"找不到文件:{文件名}")
+    sys.exit()                    #打开文本用读的方式读一下 并将文本里面的内容命名它为内容
 
 空盒子 = []
 for x in 内容.lower().split():
     空盒子.append(x.strip(" !?,.:"))
 词频 = Counter(空盒子)
-print(词频.most_common(5))
 with open("最终结果.txt","w",encoding="utf-8") as f:
     f.write(f"字符数{len(内容)}\n")
     f.write("top5:\n")
