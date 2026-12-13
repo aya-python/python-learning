@@ -1,3 +1,4 @@
+from wenben_lib import 洗成词
 from collections import Counter
 import sys  #从系统工具箱拿sys
 try:
@@ -11,9 +12,7 @@ except FileNotFoundError:
     print(f"找不到文件:{文件名}")
     sys.exit()                    #打开文本用读的方式读一下 并将文本里面的内容命名它为内容
 
-空盒子 = []
-for x in 内容.lower().split():
-    空盒子.append(x.strip(" !?,.:"))
+空盒子 = 洗成词(内容)
 词频 = Counter(空盒子)
 with open("最终结果.txt","w",encoding="utf-8") as f:
     f.write(f"字符数{len(内容)}\n")
