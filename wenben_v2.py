@@ -1,3 +1,4 @@
+import json
 from wenben_lib import 洗成词
 from collections import Counter
 import sys  #从系统工具箱拿sys
@@ -19,3 +20,6 @@ with open("最终结果.txt","w",encoding="utf-8") as f:
     f.write("top5:\n")
     for 词 , 次 in 词频.most_common(5):
         f.write(f"{词}:{次}\n")
+with open("词频.json", "r", encoding="utf-8") as f:
+    d = json.load(f)
+print(d["python"])
