@@ -20,6 +20,11 @@ with open("最终结果.txt","w",encoding="utf-8") as f:
     f.write("top5:\n")
     for 词 , 次 in 词频.most_common(5):
         f.write(f"{词}:{次}\n")
-with open("词频.json", "r", encoding="utf-8") as f:
-    d = json.load(f)
-print(d["python"])
+with open("词频.json", "w", encoding="utf-8") as f:
+    json.dump(词频, f, ensure_ascii=False, indent=2)
+try:
+    with open("词频.json", "r", encoding="utf-8") as f:
+        d = json.load(f)
+    print(d["python"])
+except json.JSONDecodeError:
+    print("词频.json 内容不是合法 JSON")
