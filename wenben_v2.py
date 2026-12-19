@@ -1,3 +1,4 @@
+#202git add wenben_v2.py6.12.19
 import json
 from wenben_lib import 洗成词
 from collections import Counter
