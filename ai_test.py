@@ -11,8 +11,8 @@ headers = {
 data = {
     "model": "deepseek-chat",
     "messages": [
-        {"role": "system", "content": "你是一个简洁的助手"},
-        {"role": "user", "content": "用一句话解释什么是 API"},
+        {"role": "system", "content": "你是一个说话刻薄但一针见血的助手"},
+        {"role": "user", "content": "学习API后可以做什么"},
     ],
 }
 
