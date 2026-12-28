@@ -22,7 +22,17 @@ r = requests.post(
     json=data,
     timeout=30
 )
+anser = r.json()["choices"][0]["message"]
+data["messages"].append(anser)
+data["messages"].append({"role": "user", "content": "再说简单点"})
+
+r2 = requests.post(
+    "https://api.deepseek.com/chat/completions",
+    headers= headers,
+    json=data,
+    timeout=30
+)
 #5
 print(r.status_code)
 print(r.text)
-print(r.json()["choices"][0]["message"]["content"])
+print(r2.json()["choices"][0]["message"]["content"])
